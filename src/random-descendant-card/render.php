@@ -1,5 +1,9 @@
 <?php
-// $attributes, $content, and $block are available in this template. :contentReference[oaicite:1]{index=1}
+// $attributes, $content, and $block are available in this template.
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 $parent_id = isset( $attributes['parentId'] ) ? (int) $attributes['parentId'] : 0;
 $link_to   = isset( $attributes['linkToPage'] ) ? (bool) $attributes['linkToPage'] : true;
