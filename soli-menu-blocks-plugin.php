@@ -2,6 +2,8 @@
 
 namespace Soli\MenuBlocks;
 
+if (!defined('ABSPATH')) exit;
+
 /*
   Plugin Name: Soli Menu Blocks Plugin
   Version: 1.0.2
@@ -11,7 +13,6 @@ namespace Soli\MenuBlocks;
 require_once 'updater.php';
 require_once 'inc/blocks.php';
 
-if (!defined('ABSPATH')) exit; // Exit if accessed directly
 define('SOLI_MENU_BLOCKS__PLUGIN_DIR_PATH', plugin_dir_path(__FILE__));
 define('SOLI_MENU_BLOCKS__PLUGIN_DIR_URL', plugin_dir_url(__FILE__));
 define('SOLI_MENU_BLOCKS__PLUGIN_VERSION', "1.0.2");

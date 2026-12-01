@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
 /**
  * Block directories in `build/` that hold the assets of a block *variation*
  * rather than a block type of its own.
@@ -174,3 +178,40 @@ add_filter( 'block_type_metadata', function ( $metadata ) {
     }
     return $metadata;
 } );
+
+/**
+ * Post types soli/menu-link may link to. Sibling plugins register members-only
+ * post types as public and hide them with their own checks, so being viewable
+ * is not enough: a type must also be on this list.
+ *
+ * @return string[]
+ */
+function soli_menu_blocks_menu_link_post_types() {
+    return (array) apply_filters( 'soli_menu_blocks_menu_link_post_types', array( 'page', 'post' ) );
+}
+
+/**
+ * Returns the post a menu link points at, or null when it may not be shown to
+ * every visitor.
+ *
+ * @param int    $post_id
+ * @param string $post_type
+ * @return WP_Post|null
+ */
+function soli_menu_blocks_menu_link_target( $post_id, $post_type ) {
+    if ( $post_id <= 0 || ! in_array( $post_type, soli_menu_blocks_menu_link_post_types(), true ) ) {
+        return null;
+    }
+
+    if ( ! post_type_exists( $post_type ) || ! is_post_type_viewable( $post_type ) ) {
+        return null;
+    }
+
+    $post = get_post( $post_id );
+
+    if ( ! $post || $post->post_type !== $post_type || ! is_post_publicly_viewable( $post ) ) {
+        return null;
+    }
+
+    return $post;
+}
