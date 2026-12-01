@@ -325,3 +325,6 @@ wp-config.php
 /playwright-report/
 /playwright/.cache/
 /artifacts/
+
+# Release packages are built by CI and attached to GitHub releases, never committed.
+/*.zip
