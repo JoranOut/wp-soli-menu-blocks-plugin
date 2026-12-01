@@ -18,8 +18,9 @@ test.describe('Plugin activation', () => {
 		expect(response.status()).toBe(200);
 
 		// Matched on the plugin header name, not the directory name: wp-env mounts
-		// the plugin from whatever folder the checkout lives in.
-		const row = page.locator('#the-list tr').filter({
+		// the plugin from whatever folder the checkout lives in. The update notice
+		// row, which the mocked GitHub releases produce, names the plugin too.
+		const row = page.locator('#the-list tr:not(.plugin-update-tr)').filter({
 			hasText: 'Soli Menu Blocks Plugin',
 		});
 
@@ -34,7 +35,7 @@ test.describe('Plugin activation', () => {
 		await page.goto('/wp-admin/plugins.php');
 
 		const row = page
-			.locator('#the-list tr')
+			.locator('#the-list tr:not(.plugin-update-tr)')
 			.filter({ hasText: 'Soli Menu Blocks Plugin' })
 			.first();
 
