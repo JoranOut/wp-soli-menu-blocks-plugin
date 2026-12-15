@@ -22,6 +22,9 @@ import metadata from './block.json';
 
 import { registerBlockVariation } from '@wordpress/blocks';
 
+const heading = (content) => ['core/heading', { level: 3, content }];
+const links = (count) => Array.from({ length: count }, () => ['soli/menu-link']);
+
 registerBlockVariation('core/navigation-submenu', {
 	name: metadata.name,
 	title: 'Mega Panel',
@@ -40,9 +43,10 @@ registerBlockVariation('core/navigation-submenu', {
 		className: 'is-soli-mega-panel'
 	},
 
-	// Provide a sensible default panel layout.
+	// Mirrors the panels in the live header: two columns of headed link lists,
+	// a third with a random page card above a few loose links, and a spacer.
 	innerBlocks: [
-        [
+		[
 			'core/group',
 			{
 				className: 'soli-mega-panel__content',
@@ -53,11 +57,12 @@ registerBlockVariation('core/navigation-submenu', {
 					'core/columns',
 					{ isStackedOnMobile: true },
 					[
-						['core/column', {}, [['core/heading', { level: 3, content: 'Kop 1' }], ['core/paragraph', { content: 'Voeg hier links of content toe.' }]]],
-						['core/column', {}, [['core/heading', { level: 3, content: 'Kop 2' }], ['core/paragraph', { content: 'Voeg hier links of content toe.' }]]],
-						['core/column', {}, [['core/heading', { level: 3, content: 'Kop 3' }], ['core/paragraph', { content: 'Voeg hier links of content toe.' }]]]
+						['core/column', {}, [heading('Kop 1'), ...links(3), heading('Kop 2'), ...links(3)]],
+						['core/column', {}, [heading('Kop 3'), ...links(3)]],
+						['core/column', {}, [['soli/random-descendant-card'], ...links(3)]]
 					]
-				]
+				],
+				['core/spacer']
 			]
 		]
 	],
