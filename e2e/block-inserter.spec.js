@@ -92,18 +92,16 @@ test.describe('Block inserter', () => {
 
 		const columns = group.children[0];
 		expect(columns.name).toBe('core/columns');
-		expect(columns.children.map((column) => column.name)).toEqual([
-			'core/column',
-			'core/column',
-			'core/column',
-		]);
+		expect(group.children[1].name).toBe('core/spacer');
 
-		// Every column is pre-filled with a heading and a paragraph to edit.
-		for (const column of columns.children) {
-			expect(column.children.map((child) => child.name)).toEqual([
-				'core/heading',
-				'core/paragraph',
-			]);
-		}
+		const childNames = columns.children.map((column) =>
+			column.children.map((child) => child.name)
+		);
+		const link = 'soli/menu-link';
+		expect(childNames).toEqual([
+			['core/heading', link, link, link, 'core/heading', link, link, link],
+			['core/heading', link, link, link],
+			['soli/random-descendant-card', link, link, link],
+		]);
 	});
 });

@@ -58,8 +58,41 @@
       background: white;
       border-top: 1px solid rgba(0, 0, 0, 0.08);
       box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.14);
-      padding: 2.5rem 0 2rem;
+      padding: 3rem 0 2.5rem;
     }
+}
+
+/* Spacing inside the panel, after the production menu: roomy link rows, a clear
+   break before each new heading and wide gutters. Margins are set explicitly
+   because the navigation submenu and the flow layout each bring their own. */
+.soli-mega-panel__content {
+  .wp-block-columns {
+    gap: 2.5rem 4rem;
+  }
+
+  .wp-block-column > * {
+    margin-block: 0;
+  }
+
+  .wp-block-column > .wp-block-heading {
+    margin-bottom: 1rem;
+  }
+
+  .wp-block-column > * + .wp-block-heading {
+    margin-top: 2.5rem;
+  }
+
+  .wp-block-soli-menu-link {
+    line-height: 1.5;
+  }
+
+  .wp-block-soli-menu-link + .wp-block-soli-menu-link {
+    margin-top: 1rem;
+  }
+
+  .wp-block-soli-random-descendant-card {
+    margin-bottom: 2rem;
+  }
 }
 
 /* Front-end placement, driven by the measurements view.js writes onto the panel.
